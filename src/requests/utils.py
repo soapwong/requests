@@ -283,7 +283,14 @@ def get_netrc_auth(
 def guess_filename(obj: Any) -> str | None:
     """Tries to guess the filename of the given object."""
     name = getattr(obj, "name", None)
-    if name and isinstance(name, (str, bytes)) and name[0] != "<" and name[-1] != ">":
+    if isinstance(name, str) and name and name[0] != "<" and name[-1] != ">":
+        return os.path.basename(name)
+    if (
+        isinstance(name, bytes)
+        and name
+        and not name.startswith(b"<")
+        and not name.endswith(b">")
+    ):
         return os.path.basename(name)  # type: ignore[return-value]  # urllib3 accepts bytes but types str only
 
 
